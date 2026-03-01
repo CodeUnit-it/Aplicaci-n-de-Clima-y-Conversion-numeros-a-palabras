@@ -1,0 +1,171 @@
+/* 1. RESET Y ESTILO GLOBAL */
+body {
+  /* Paleta: Negro, Gris Carbón, Azul Noche, Verde Bosque y Azul Acero */
+  background: linear-gradient(
+    -45deg,
+    #050505,
+    #1c1c1c,
+    #001f3f,
+    #0d3b2e,
+    #2c3e50
+  );
+  background-size: 400% 400%;
+  animation: movimientoOscuro 15s ease infinite;
+  color: #e0e0e0;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* 2. ANIMACIÓN DE FONDO */
+@keyframes movimientoOscuro {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 3. CONTENEDOR ESTILO VIDRIO AHUMADO (Glassmorphism) */
+.weather-container,
+.card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 25px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+  padding: 2.5rem;
+  width: 95%;
+  max-width: 500px;
+  margin: 20px auto;
+  transition: transform 0.3s ease;
+}
+
+/* 4. TIPOGRAFÍA Y ENCABEZADOS */
+h1,
+h2 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+}
+
+/* 5. ELEMENTOS DE INFORMACIÓN (CLIMA) */
+.weather-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.weather-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(8px);
+}
+
+.weather-item img {
+  width: 35px;
+  height: 35px;
+  margin-right: 15px;
+  object-fit: contain;
+}
+
+/* 6. FORMULARIO E INPUTS */
+.form-control {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+/* 7. BOTONES */
+.btn-primary {
+  background: linear-gradient(135deg, #003366, #004080);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: bold;
+  padding: 12px;
+  letter-spacing: 0.5px;
+  transition: all 0.4s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #004080, #0059b3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 64, 128, 0.5);
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* 8. RESULTADOS Y ANIMACIONES */
+.result-box {
+  animation: fadeIn 0.6s ease-out;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 20px;
+  border-left: 4px solid #004080;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 9. AJUSTES RESPONSIVE */
+@media (max-width: 576px) {
+  .weather-container,
+  .card {
+    padding: 1.5rem;
+    width: 90%;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .btn {
+    width: 100%;
+  }
+}
